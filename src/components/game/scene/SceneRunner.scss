@@ -1,0 +1,42 @@
+// A running animal: the phases of its stride lie on top of one another and take turns.
+.scene-sprite.scene-runner {
+  z-index: var(--layer-overlay);
+  pointer-events: none;
+}
+
+.scene-sprite.scene-runner {
+  animation: none;
+
+  // Each pose has its own layer, so that changing poses draws nothing anew.
+  will-change: opacity;
+
+  // Unseen but painted (a fully transparent layer may be left undrawn), so that a pose is ready when its turn comes.
+  &.is-waiting {
+    opacity: 0.001;
+  }
+}
+
+.scene-runner__mover {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  pointer-events: none;
+  will-change: translate;
+}
+
+// The found mouse slips out from under its hiding place onto the top of it, and is seen there before it runs.
+.scene-runner__climb {
+  animation: climb-out var(--duration-climb) ease-out both;
+}
+
+@keyframes climb-out {
+  0% {
+    opacity: 0;
+    translate: 9% 0;
+  }
+
+  40% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

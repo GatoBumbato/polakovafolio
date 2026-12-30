@@ -1,0 +1,139 @@
+@use 'media' as *;
+
+// The first screen fills its box; the stage in it is drawn to scale like a hiding place's.
+.game-opening {
+  position: absolute;
+  inset: 0;
+}
+
+// The mouse's footprints on the floor: one drawing as large as the stage, in scene units.
+.mouse-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-edge);
+  opacity: 0.8;
+}
+
+// The card with the game's name: a sheet of paper lying on the floor, with the light from the top left like every
+// thing on it. --x, --y, --w and --h are scene units, --r is degrees, --type the size of the name's type in scene units.
+.game-title {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: calc(var(--unit) * 1.8);
+  width: calc(var(--w) * var(--unit));
+  height: calc(var(--h) * var(--unit));
+  padding: calc(var(--unit) * 3.4);
+  background: var(--color-paper);
+  box-shadow: calc(var(--unit) * 0.46) calc(var(--unit) * 0.34) calc(var(--unit) * 0.9)
+    var(--color-shadow-soft);
+  font-size: calc(var(--unit) * var(--type));
+  rotate: calc(var(--r) * var(--degree));
+}
+
+// Once the animals are running, the card and the trail leave quietly, so that the hiding place has nothing to push out.
+// An animation, not a transition: started from the home page, the game comes up with the animals already running.
+.game-opening--fleeing :is(.game-title, .mouse-trail) {
+  animation: title-leave var(--duration-enter) var(--ease-in-out-quart) var(--duration-curtain) forwards;
+}
+
+@keyframes title-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+// The name, a line to a row; the last line in the accent.
+.game-title__name {
+  display: grid;
+  line-height: var(--text-display-leading);
+  letter-spacing: var(--text-display-tracking);
+  white-space: nowrap;
+
+  span:last-child {
+    color: var(--color-accent);
+  }
+}
+
+.game-title__text {
+  max-width: 22em;
+  font-size: max(0.25em, var(--text-body));
+  line-height: var(--text-heading-leading);
+  letter-spacing: var(--text-heading-tracking);
+  text-wrap: pretty;
+}
+
+.game-title__aside {
+  color: var(--color-edge);
+}
+
+.game-title__button {
+  @include pill-button;
+
+  font-size: var(--text-body);
+
+  &:focus-visible {
+    @include focus-ring(var(--color-bg), var(--focus-offset-wide));
+  }
+
+  &:disabled {
+    visibility: hidden;
+  }
+}
+
+// The cat's own point on the floor: a point, not a box, to tell where the cat is on the screen.
+.opening-cat {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+}
+
+// The things under the cat's pictures stay in reach of a click.
+.opening-cat__body,
+.opening-cat__leg {
+  pointer-events: none;
+}
+
+// The cat is alive: its body swells a little with every breath and settles again.
+.opening-cat__body .scene-sprite__image {
+  animation: cat-breath var(--duration-breath) ease-in-out infinite alternate;
+  will-change: scale;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes cat-breath {
+  to {
+    scale: var(--scale-breath);
+  }
+}
+
+// The reaching leg: one picture turned round the shoulder. The script turns it towards what the cat is after; the
+// patting on top of that is a transform of its own, which needs no script and no drawing anew.
+.opening-cat__leg .scene-sprite__image {
+  transform-origin: var(--pivot-x) var(--pivot-y);
+  animation: paw-pat var(--duration-pat) ease-in-out infinite alternate;
+  will-change: transform, rotate;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes paw-pat {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}

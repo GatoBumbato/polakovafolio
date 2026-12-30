@@ -1,0 +1,17 @@
+// A thing and its shadow, one over the other in the same frame. A click goes through them.
+.toy {
+  pointer-events: none;
+}
+
+.toy__floor,
+.toy__thing,
+.toy__shadow {
+  position: absolute;
+  inset: 0;
+}
+
+.toy__thing,
+.toy__shadow {
+  width: 100%;
+  height: 100%;
+}

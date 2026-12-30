@@ -1,0 +1,37 @@
+// The game: the portfolio turned inside out. Where the site is black with white type and a little red,
+// the game is white with black type and a little red, under the same header row and the same big line.
+.mouse-game {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-game);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-bg);
+
+  // The pointer does not change over the mouse's hiding place.
+  cursor: default;
+  outline: none;
+  transition-duration: var(--duration-curtain);
+  transition-property: transform, top, bottom;
+  transition-timing-function: var(--ease-in-out-quart);
+}
+
+// Started from the title page on the home page, it takes over with everything already in its place.
+.mouse-game--in-place {
+  background: transparent;
+}
+
+.mouse-game--continued :is(.scene-box__screen, .scene-sprite) {
+  animation: none;
+}
+
+.mouse-game--leaving {
+  transform: var(--curtain-away);
+}
+
+.is-game-open,
+.is-game-open body {
+  overflow: hidden;
+}

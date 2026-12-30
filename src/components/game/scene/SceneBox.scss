@@ -1,0 +1,27 @@
+.scene-box {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+
+.scene-box__floor,
+.scene-box__screen {
+  position: absolute;
+  inset: 0;
+}
+
+// Every screen lies on the same tiled floor, which stays while screens change.
+.scene-box__floor {
+  pointer-events: none;
+}
+
+// What lies on the floor fades in.
+.scene-box__screen {
+  animation: screen-in var(--duration-fade) ease-out backwards;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}

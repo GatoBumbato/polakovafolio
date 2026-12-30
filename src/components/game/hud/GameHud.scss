@@ -1,0 +1,89 @@
+@use 'media' as *;
+
+// The game's words, laid out like the top of the site: the header's row, then a big line in two tones.
+.game-hud {
+  position: relative;
+  z-index: var(--layer-raised-high);
+  padding-inline: var(--gutter);
+  background: var(--color-ink);
+}
+
+.game-hud__bar {
+  @include grid;
+
+  align-items: center;
+  padding-block: var(--space);
+
+  @include phone {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.game-hud__brand {
+  grid-column: 1 / span 6;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+
+  @include phone {
+    display: none;
+  }
+}
+
+.game-hud__place {
+  grid-column: 7 / span 4;
+}
+
+// The way past the game: the same red pill as the button that starts it.
+.game-hud__skip {
+  @include pill-button;
+
+  grid-column: 11 / span 2;
+  justify-self: end;
+
+  &:focus-visible {
+    @include focus-ring(var(--color-bg));
+  }
+}
+
+// On a phone the line may run to two rows; the room for both is kept, so the scene under it never jumps.
+.game-hud__text.text-heading {
+  padding-bottom: var(--space-md);
+
+  @include phone {
+    min-height: 2lh;
+  }
+}
+
+// The line's room opens smoothly once the animals have left, together with the first hiding place.
+.game-hud__room {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-curtain) var(--ease-in-out-quart);
+
+  &.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  .game-hud__text {
+    animation: screen-in var(--duration-curtain) ease-out backwards;
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    .game-hud__text {
+      animation: none;
+    }
+  }
+}
+
+.game-hud__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game-hud__aside {
+  color: var(--color-edge);
+}

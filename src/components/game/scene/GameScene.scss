@@ -1,0 +1,138 @@
+@use 'media' as *;
+
+// A stage, drawn to scale in the middle of its screen: the floor's, the first screen's and each hiding place's.
+.scene-stage {
+  // One scene unit (a centimetre of the things in it) in pixels. --fit shows the whole stage, --fill leaves no bare
+  // strip beside it; the stage takes the larger as long as that grows it by no more than --overfill.
+  --fit: min(100cqw / var(--scene-width), 100cqh / var(--scene-height));
+  --fill: max(100cqw / var(--scene-width), 100cqh / var(--scene-height));
+  --unit: min(var(--fill), var(--fit) * var(--overfill));
+
+  position: absolute;
+  top: calc((100cqh - var(--scene-height) * var(--unit)) / 2);
+  left: calc((100cqw - var(--scene-width) * var(--unit)) / 2);
+  width: calc(var(--scene-width) * var(--unit));
+  height: calc(var(--scene-height) * var(--unit));
+  isolation: isolate;
+}
+
+// A sprite is placed by its own point on the floor (--ox, --oy within the picture) and keeps its true size:
+// --x, --y, --w and --h are scene units, --r is degrees, --k a scale. They pop into place one after another.
+.scene-sprite {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  width: calc(var(--w) * var(--k) * var(--unit));
+  height: calc(var(--h) * var(--k) * var(--unit));
+  translate: calc(var(--ox) * -1 * 100%) calc(var(--oy) * -1 * 100%);
+  rotate: calc(var(--r) * var(--degree));
+  transform-origin: calc(var(--ox) * 100%) calc(var(--oy) * 100%);
+  animation: sprite-in var(--duration-pop) var(--ease-out-back) backwards;
+  animation-delay: calc(var(--i) * var(--duration-stagger));
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.scene-sprite__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  // A mouse that has not been found for a while twitches.
+  &.is-hinting {
+    animation: mouse-twitch var(--duration-twitch) var(--ease-in-out-quart);
+  }
+
+  // Found, it starts, the moment before it bolts.
+  &.is-startled {
+    animation: mouse-startle var(--duration-quick) var(--ease-out-expo);
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+// The picture of the whole place and the mouse cut to fit it are simply there: they come in with the screen.
+.scene-sprite--still {
+  animation: none;
+}
+
+// The mouse in hiding. Only its spot takes a click: a click beside it falls through to the picture of the place.
+.scene-sprite--hidden {
+  pointer-events: none;
+}
+
+// The round spot over the part of the mouse that shows. --radius is in scene units.
+.mouse-spot {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  z-index: var(--layer-raised);
+  width: calc(var(--radius) * var(--unit) * 2);
+  aspect-ratio: 1;
+  margin: calc(var(--radius) * var(--unit) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    @include focus-ring(var(--color-bg));
+  }
+
+  &:disabled {
+    pointer-events: none;
+  }
+}
+
+@keyframes sprite-in {
+  from {
+    opacity: 0;
+    scale: var(--scale-from);
+  }
+}
+
+@keyframes mouse-startle {
+  40% {
+    scale: 1.07;
+  }
+}
+
+@keyframes mouse-twitch {
+  20%,
+  60% {
+    rotate: 7deg;
+  }
+
+  40%,
+  80% {
+    rotate: -7deg;
+  }
+}
+
+// The box the stage of a hiding place is in, to be measured.
+.game-scene__box {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+// The first hiding place comes in round things that stay: the screen does not fade, only the place itself does.
+.scene-box__screen:has(.game-scene--filling) {
+  animation: none;
+}
+
+.game-scene--filling :is(.scene-picture, .scene-sprite--hidden) .scene-sprite__image {
+  animation: screen-in var(--duration-enter) var(--ease-in-out-quart) backwards;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}

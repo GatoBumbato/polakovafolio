@@ -1,0 +1,6 @@
+dist
+public
+node_modules
+package-lock.json
+# Lists written together with the maps of the hiding places.
+src/assets/game/*.json

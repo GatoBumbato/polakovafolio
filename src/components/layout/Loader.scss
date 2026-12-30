@@ -1,0 +1,11 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-loader);
+  background: var(--color-bg);
+  transition: transform var(--duration-curtain) var(--ease-in-out-quart);
+}
+
+.loader--out {
+  transform: var(--curtain-away);
+}

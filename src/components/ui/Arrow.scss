@@ -1,0 +1,12 @@
+// As tall as a small letter of the text it follows, standing on the same line. Under the pointer it sets off its way.
+.arrow {
+  width: 0.62em;
+  aspect-ratio: 1;
+  margin-left: 0.1em;
+  fill: currentcolor;
+  transition: translate var(--duration-move) var(--ease-out-expo);
+
+  :is(a, button):is(:hover, :focus-visible) & {
+    translate: var(--nudge) calc(var(--nudge) * -1);
+  }
+}

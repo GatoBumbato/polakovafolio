@@ -1,0 +1,22 @@
+.pixel-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.pixel-image__canvas,
+.pixel-image__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pixel-image__img {
+  object-fit: cover;
+}
+
+.pixel-image.is-revealed .pixel-image__canvas {
+  visibility: hidden;
+}

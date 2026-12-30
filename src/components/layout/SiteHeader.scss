@@ -1,0 +1,73 @@
+@use 'media' as *;
+
+.site-header {
+  @include grid;
+
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  align-items: center;
+  padding-block: var(--space);
+  background: var(--color-header);
+  backdrop-filter: var(--backdrop-blur);
+  transition: var(--duration-move) ease-out;
+  transition-property: background-color, color;
+
+  a:hover,
+  a[aria-current] {
+    color: var(--color-accent);
+  }
+
+  @include phone {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+// Over the game's title page the header is a part of the floor: light, with dark words.
+.is-header-on-game .site-header {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.site-header__brand {
+  grid-column: 1 / span 6;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
+.site-header__nav {
+  grid-column: 7 / span 3;
+
+  a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: var(--underline-offset-nav);
+  }
+
+  @include phone {
+    display: none;
+  }
+}
+
+.site-header__actions {
+  grid-column: 10 / span 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.site-header__talk {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
+.site-header .site-header__cv {
+  @include pill-button;
+
+  &:hover {
+    color: var(--color-on-accent);
+  }
+}

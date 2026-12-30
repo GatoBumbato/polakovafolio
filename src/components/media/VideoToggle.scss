@@ -1,0 +1,17 @@
+.video-toggle {
+  flex: none;
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  margin-block: var(--tap-bleed);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  letter-spacing: inherit;
+  text-align: right;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}

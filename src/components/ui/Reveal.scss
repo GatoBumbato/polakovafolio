@@ -1,0 +1,19 @@
+@use 'media' as *;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity var(--duration-appear) var(--ease-out-expo),
+    transform var(--duration-enter) var(--ease-out-expo);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @include reduced-motion {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

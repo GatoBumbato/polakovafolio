@@ -1,0 +1,16 @@
+@use 'media' as *;
+
+.cv-contact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm) var(--gap);
+  margin-block: var(--space-md);
+
+  dt {
+    color: var(--color-muted);
+  }
+}
+
+.cv-download {
+  @include pill-button;
+}

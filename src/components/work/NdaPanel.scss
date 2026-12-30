@@ -1,0 +1,63 @@
+@use 'media' as *;
+
+.nda-panel {
+  @include grid;
+
+  row-gap: var(--space-md);
+  align-items: end;
+  padding: var(--space);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  :focus-visible {
+    outline-color: var(--color-on-accent);
+  }
+
+  ::selection {
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+  }
+}
+
+.nda-panel__label {
+  grid-column: 1 / -1;
+}
+
+.nda-panel__title {
+  @include text(display);
+
+  grid-column: 1 / span 7;
+  text-wrap: balance;
+}
+
+.nda-panel__body {
+  grid-column: 8 / span 5;
+
+  p {
+    line-height: var(--text-copy-leading);
+  }
+}
+
+.nda-panel__roles {
+  @include dotted-list;
+
+  margin-top: var(--space-sm);
+}
+
+.nda-panel__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-target);
+  margin-top: var(--space-md);
+  border-block: var(--border) currentcolor;
+}
+
+// Below this width the panel stacks: label, title, then the text.
+@media (max-width: 820px) {
+  .nda-panel__title,
+  .nda-panel__body {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,39 @@
+@use 'media' as *;
+
+.about-section {
+  @include grid;
+
+  row-gap: var(--space-lg);
+  padding-bottom: var(--section-space);
+}
+
+.about-section--compact {
+  padding-bottom: var(--about-bottom-space);
+}
+
+.about-section__aside {
+  grid-column: 1 / span 5;
+}
+
+.about-section__main {
+  grid-column: 7 / span 6;
+}
+
+.about-section__aside,
+.about-section__main {
+  @include phone {
+    grid-column: 1 / -1;
+  }
+}
+
+.about-lead {
+  @include text(heading);
+
+  text-wrap: balance;
+}
+
+.about-text {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  line-height: var(--text-copy-leading);
+}

@@ -1,0 +1,27 @@
+@use 'media' as *;
+
+.cv-section {
+  @include grid;
+
+  row-gap: var(--space-md);
+  padding-bottom: var(--block);
+
+  a:not(.cv-download) {
+    @include text-link;
+  }
+}
+
+.cv-section__title {
+  @include text(heading);
+
+  grid-column: 1 / span 6;
+
+  @include full-width-on-phone;
+}
+
+.cv-section__body {
+  grid-column: 7 / span 6;
+  line-height: var(--text-copy-leading);
+
+  @include full-width-on-phone;
+}

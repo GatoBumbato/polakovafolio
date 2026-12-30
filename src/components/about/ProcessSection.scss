@@ -1,0 +1,8 @@
+@use 'media' as *;
+
+.about-token {
+  @include code-note;
+
+  margin-top: var(--space-lg);
+  color: var(--color-muted);
+}

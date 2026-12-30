@@ -1,0 +1,19 @@
+@use 'media' as *;
+
+// It comes after the statement in the text, for whoever has the page read out, and lies above it on the screen, where
+// the first lines of the statement still show under it: on a phone, all of them.
+.home-game {
+  --lines: 3;
+  --peek: calc(var(--space) * 2 + var(--text-display) * var(--text-display-leading) * var(--lines));
+
+  order: -1;
+  display: grid;
+  height: calc(100svh - var(--header-height) - var(--peek));
+  min-height: 22rem;
+  background: var(--color-ink);
+  color: var(--color-bg);
+
+  @include phone {
+    --lines: 4;
+  }
+}

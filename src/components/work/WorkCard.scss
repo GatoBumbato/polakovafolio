@@ -1,0 +1,75 @@
+@use 'media' as *;
+
+.work-card {
+  a {
+    display: block;
+  }
+
+  a:hover .work-card__name {
+    color: var(--color-accent);
+  }
+}
+
+// The picture is uncovered from below and settles from a slight zoom when it comes into view.
+.work-card__image {
+  position: relative;
+  aspect-ratio: var(--ratio-screen);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-edge) 15%, transparent);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(var(--scale-grow));
+    transition: transform var(--duration-zoom) var(--ease-out-expo);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg);
+    transform-origin: top;
+    transition: transform var(--duration-slide) var(--ease-in-out-quart);
+  }
+
+  &.is-visible {
+    img {
+      transform: scale(1);
+    }
+
+    &::after {
+      transform: scaleY(0);
+    }
+  }
+
+  a:hover & img {
+    transform: scale(1.04);
+  }
+
+  @include reduced-motion {
+    img {
+      transform: none !important;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.work-card__name {
+  margin-top: var(--space);
+  text-wrap: pretty;
+}
+
+.work-card__category,
+.work-card__status {
+  color: var(--color-muted);
+}
+
+.work-card__status b {
+  color: var(--color-ink);
+}

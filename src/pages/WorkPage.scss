@@ -1,0 +1,31 @@
+@use 'media' as *;
+
+// Two cards to a row, a wide one and a narrow one, and the other way round in the next row. The panel, third in the
+// list, has a row of its own.
+.work-list {
+  @include grid;
+
+  row-gap: var(--row-gap);
+  align-items: start;
+  padding-bottom: var(--block);
+
+  > li {
+    grid-column: span 7;
+  }
+
+  > li:nth-child(2),
+  > li:nth-child(4),
+  > li:nth-child(7) {
+    grid-column: span 5;
+  }
+
+  > .work-list__panel {
+    grid-column: 1 / -1;
+  }
+
+  @include phone {
+    > li:nth-child(n) {
+      grid-column: 1 / -1;
+    }
+  }
+}

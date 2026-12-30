@@ -1,0 +1,49 @@
+@use 'media' as *;
+
+.phase {
+  padding-block: var(--space-md);
+
+  > .about-text:first-child {
+    margin-top: 0;
+  }
+}
+
+.phase__label {
+  @include code-note;
+
+  color: var(--color-muted);
+
+  .phase--now & {
+    color: var(--color-ink);
+  }
+}
+
+.phase__title {
+  @include text(heading);
+
+  margin-top: 0.35rem;
+}
+
+.phase__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-top: var(--space-2xs);
+  color: var(--color-muted);
+
+  &::before {
+    content: '–';
+    flex: none;
+    color: var(--color-accent);
+
+    .phase--now & {
+      content: none;
+    }
+  }
+}
+
+.phase__arrow {
+  flex: none;
+  margin: 0;
+  color: var(--color-accent);
+}

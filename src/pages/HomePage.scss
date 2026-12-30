@@ -1,0 +1,5 @@
+// The game's title page lies above the statement, though it comes after it in the text.
+.home:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}

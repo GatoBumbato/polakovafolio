@@ -1,0 +1,70 @@
+@use 'media' as *;
+
+.nda-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: var(--space);
+  overflow: hidden;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  ::selection {
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+  }
+
+  &:has(.nda-tile__link:focus-visible) {
+    @include focus-ring(var(--color-ink), var(--focus-offset-wide));
+  }
+}
+
+.nda-tile__title {
+  @include text(display);
+}
+
+.nda-tile__text,
+.nda-tile__roles {
+  margin-top: var(--space);
+}
+
+@include phone {
+  .nda-tile__text,
+  .nda-tile__roles {
+    display: none;
+  }
+}
+
+.nda-tile__text {
+  max-width: 58ch;
+}
+
+.nda-tile__roles {
+  @include dotted-list;
+}
+
+// The link covers the whole panel.
+.nda-tile__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--tap-target);
+  border-top: var(--border) currentcolor;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// The whole tile is the link.
+.nda-tile:hover .nda-tile__arrow {
+  translate: var(--nudge) calc(var(--nudge) * -1);
+}

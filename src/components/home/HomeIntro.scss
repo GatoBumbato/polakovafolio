@@ -1,0 +1,20 @@
+@use 'media' as *;
+
+.home-intro {
+  padding-block: var(--block);
+
+  .text-heading {
+    // Eleven of the twelve columns.
+    @include desktop {
+      width: columns(11);
+    }
+  }
+
+  a {
+    @include underline;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}

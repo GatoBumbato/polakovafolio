@@ -1,0 +1,28 @@
+@use 'media' as *;
+
+.case-head__meta {
+  @include grid;
+
+  position: relative;
+  min-height: calc(1em * var(--text-body-leading) + var(--space));
+  padding-top: var(--space);
+}
+
+.case-head__label {
+  grid-column: 7 / span 6;
+
+  @include phone {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-head__title {
+  @include text(display);
+
+  margin-top: var(--space);
+  text-wrap: pretty;
+
+  .muted {
+    display: block;
+  }
+}

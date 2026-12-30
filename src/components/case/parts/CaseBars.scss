@@ -1,0 +1,29 @@
+@use 'media' as *;
+
+.case-bars {
+  figcaption {
+    padding-bottom: var(--row-padding);
+    color: var(--color-muted);
+  }
+
+  dl > div {
+    @include row;
+    @include right-half;
+  }
+
+  dt {
+    grid-column: span 2;
+  }
+
+  // The longest bar leaves room for its number.
+  dd {
+    grid-column: span 4;
+    display: flex;
+    gap: var(--gap);
+  }
+}
+
+.case-bars__bar {
+  width: calc(var(--share) * (100% - 2em));
+  background: var(--color-accent);
+}

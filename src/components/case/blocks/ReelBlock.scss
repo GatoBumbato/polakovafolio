@@ -1,0 +1,21 @@
+@use 'media' as *;
+
+// In the middle eight columns, closer to the size it was recorded at.
+.case-reel {
+  @include desktop {
+    width: columns(8);
+    margin-inline: auto;
+  }
+}
+
+.case-reel__frame {
+  overflow: hidden;
+
+  video,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

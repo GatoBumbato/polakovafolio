@@ -1,0 +1,46 @@
+@use 'media' as *;
+
+.prototype-bar {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  height: 34px;
+
+  // The close button pops up at the prototype's top-right corner while it is in use.
+  .close-button {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(var(--scale-from));
+    transition:
+      opacity var(--duration-quick),
+      transform var(--duration-pop) var(--ease-out-back),
+      visibility 0s var(--duration-pop);
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &.is-active .close-button {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-quick),
+      transform var(--duration-pop) var(--ease-out-back),
+      visibility 0s;
+
+    &:hover {
+      transform: scale(var(--scale-grow));
+    }
+  }
+}
+
+.prototype-bar__title {
+  color: var(--color-muted);
+  white-space: nowrap;
+}

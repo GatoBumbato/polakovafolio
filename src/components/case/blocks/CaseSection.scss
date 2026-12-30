@@ -1,0 +1,55 @@
+@use 'media' as *;
+
+.case-section {
+  @include grid;
+
+  @include phone {
+    row-gap: var(--space-sm);
+  }
+}
+
+.case-section__label {
+  grid-column: 1 / span 6;
+  color: var(--color-muted);
+
+  @include full-width-on-phone;
+}
+
+.case-section__body {
+  grid-column: 7 / span 5;
+  line-height: var(--text-copy-leading);
+
+  @include full-width-on-phone;
+
+  p + p {
+    margin-top: 1em;
+  }
+
+  a {
+    @include text-link;
+  }
+}
+
+// Rows, tables and pictures take the whole right half; paragraphs keep to its first five columns.
+.case-section--full .case-section__body {
+  @include right-half;
+
+  grid-column: 7 / span 6;
+
+  @include full-width-on-phone;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  > p {
+    @include desktop {
+      grid-column: 1 / span 5;
+    }
+  }
+
+  > * + :not(p),
+  > :not(p) + * {
+    margin-top: var(--space-md);
+  }
+}

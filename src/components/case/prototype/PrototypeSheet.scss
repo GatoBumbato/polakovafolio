@@ -1,0 +1,37 @@
+@use 'media' as *;
+
+.prototype-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-sheet);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.prototype-sheet__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space);
+  min-height: 60px;
+  padding: var(--space-3xs) var(--gutter);
+
+  .close-button:focus-visible {
+    @include focus-ring(var(--color-ink));
+  }
+}
+
+.prototype-sheet__frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--color-black);
+}
+
+.is-sheet-open,
+.is-sheet-open body {
+  overflow: hidden;
+}

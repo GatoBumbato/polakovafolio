@@ -1,0 +1,7 @@
+@use 'media' as *;
+
+.close-button {
+  @include pill-button;
+
+  margin-left: auto;
+}

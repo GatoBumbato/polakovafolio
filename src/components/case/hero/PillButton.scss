@@ -1,0 +1,69 @@
+@use 'media' as *;
+
+// A picture that is a button as a whole; the pill in its middle says so.
+.pill-button {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.pill-button__pill {
+  @include pill;
+
+  .pill-button:hover &,
+  .pill-button:focus-visible & {
+    transform: scale(var(--scale-grow));
+  }
+
+  .pill-button:focus-visible & {
+    @include focus-ring(var(--color-ink), var(--focus-offset-wide));
+  }
+}
+
+// Two buttons side by side; only the buttons take clicks.
+.prototype-actions {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  align-items: center;
+  gap: var(--space);
+  padding: var(--space-control);
+  pointer-events: none;
+
+  .pill-button {
+    position: static;
+    display: inline-grid;
+    padding: 0;
+    pointer-events: auto;
+  }
+}
+
+// Buttons that arrive on a picture already on screen (also when a page opens in place) fade in rather than pop.
+.pixel-image > .pill-button .pill-button__pill,
+.pixel-image > .prototype-actions .pill-button__pill {
+  animation: pill-in var(--duration-pill-in) var(--ease-out-expo) var(--delay-pill-in) both;
+}
+
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,23 @@
+@use 'media' as *;
+
+.case-pair {
+  @include grid;
+
+  row-gap: var(--space-lg);
+
+  @include phone {
+    row-gap: var(--space-sm);
+  }
+}
+
+.case-pair__item {
+  grid-column: 1 / span 6;
+
+  @include full-width-on-phone;
+
+  & + & {
+    grid-column: 7 / span 6;
+
+    @include full-width-on-phone;
+  }
+}

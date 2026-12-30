@@ -1,0 +1,22 @@
+@use 'media' as *;
+
+.case-wide-table {
+  @include grid;
+
+  row-gap: var(--space-md);
+
+  .case-table {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-wide-table__note {
+  grid-column: 7 / span 5;
+  line-height: var(--text-copy-leading);
+
+  @include full-width-on-phone;
+
+  a {
+    @include text-link;
+  }
+}

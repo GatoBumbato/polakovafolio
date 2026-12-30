@@ -1,0 +1,26 @@
+@use 'media' as *;
+
+.prototype-views button {
+  min-height: var(--tap-target);
+  margin-block: var(--tap-bleed);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    color: var(--color-accent);
+  }
+
+  &[aria-pressed='true'] {
+    text-decoration: underline;
+    text-underline-offset: var(--underline-offset-nav);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

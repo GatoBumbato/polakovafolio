@@ -1,0 +1,50 @@
+@use 'media' as *;
+
+// Two of the six columns for the name, four for the text.
+.case-rows {
+  > * {
+    @include row;
+    @include right-half;
+  }
+
+  dt,
+  li::before {
+    grid-column: span 2;
+  }
+
+  dd,
+  li > span {
+    grid-column: span 4;
+    color: var(--color-muted);
+  }
+
+  .case-rows__whole dt {
+    grid-column: 1 / -1;
+  }
+
+  @include phone {
+    dt,
+    dd {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.case-rows--steps {
+  counter-reset: step;
+
+  li::before {
+    counter-increment: step;
+    content: counter(step);
+  }
+
+  @include phone {
+    li::before {
+      grid-column: span 1;
+    }
+
+    li > span {
+      grid-column: span 5;
+    }
+  }
+}

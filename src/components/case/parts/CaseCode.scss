@@ -1,0 +1,15 @@
+@use 'media' as *;
+
+.case-code {
+  @include code-note;
+
+  margin-bottom: 0;
+  padding-block: var(--row-padding);
+  border-block: var(--border) var(--color-line);
+  overflow-x: auto;
+  letter-spacing: normal;
+
+  code {
+    font: inherit;
+  }
+}

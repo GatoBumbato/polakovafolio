@@ -1,0 +1,25 @@
+// On the picture of a case under NDA: the lock and its two words stand over the pill, all in the middle.
+.hero-lock {
+  align-content: center;
+  gap: var(--space-md);
+  padding: var(--space-control);
+}
+
+.hero-lock__notice {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2xs);
+}
+
+// The lock is drawn in the weight of the type beside it; only its keyhole is in the accent.
+.hero-lock__icon {
+  width: var(--lock-size);
+  height: var(--lock-size);
+  stroke: currentcolor;
+  stroke-width: var(--lock-stroke);
+}
+
+.hero-lock__keyhole {
+  fill: var(--color-accent);
+  stroke: none;
+}

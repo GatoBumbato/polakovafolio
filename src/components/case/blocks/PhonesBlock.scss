@@ -1,0 +1,21 @@
+@use 'media' as *;
+
+.case-phones {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 290px));
+  justify-content: center;
+  align-items: start;
+  gap: var(--phones-gap);
+  overflow: hidden;
+
+  > .pixel-image {
+    background: none;
+    filter: var(--shadow-device);
+  }
+
+  @include phone {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+}

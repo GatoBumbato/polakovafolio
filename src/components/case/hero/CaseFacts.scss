@@ -1,0 +1,39 @@
+@use 'media' as *;
+
+.case-facts {
+  @include grid;
+
+  row-gap: calc(var(--space) * 2);
+  margin-top: var(--block);
+
+  // Five facts on twelve columns: the role and the outcome, which say the most, take three each.
+  > div {
+    grid-column: span 2;
+
+    &:first-child,
+    &:last-child {
+      grid-column: span 3;
+    }
+
+    // Two to a row on a phone, and the outcome on a row of its own.
+    @include phone {
+      grid-column: span 3;
+
+      &:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  dt {
+    color: var(--color-muted);
+  }
+
+  dd {
+    text-wrap: pretty;
+  }
+}
+
+.case-facts__name {
+  white-space: nowrap;
+}

@@ -1,0 +1,46 @@
+@use 'media' as *;
+
+.case-details {
+  @include grid;
+
+  @include phone {
+    row-gap: var(--space-sm);
+  }
+}
+
+.case-details__label {
+  grid-column: 1 / span 6;
+  color: var(--color-muted);
+
+  @include full-width-on-phone;
+}
+
+.case-details__list {
+  grid-column: 7 / span 6;
+
+  @include full-width-on-phone;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-sm);
+    align-items: baseline;
+
+    @include row;
+  }
+
+  small {
+    font-size: var(--text-body);
+    color: var(--color-muted);
+    text-align: right;
+  }
+
+  // The text stays small; the area that takes a tap is 44 px tall.
+  a {
+    display: inline-block;
+    padding-block: 0.78rem;
+    margin-block: -0.78rem;
+    text-decoration: underline;
+    text-underline-offset: var(--underline-offset-loose);
+  }
+}

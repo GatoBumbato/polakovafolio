@@ -1,0 +1,21 @@
+@use 'media' as *;
+
+// The runway: the space the teaser stays pinned over while its bar fills up the rest of the way.
+.next-project::after {
+  content: '';
+  display: block;
+  height: var(--runway);
+}
+
+.next-project__teaser {
+  position: sticky;
+  top: var(--header-height);
+  cursor: pointer;
+
+  // On a phone the indicator takes the label's place.
+  .case-head__label {
+    @include phone {
+      visibility: hidden;
+    }
+  }
+}

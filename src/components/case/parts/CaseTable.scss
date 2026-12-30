@@ -1,0 +1,96 @@
+@use 'media' as *;
+
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: var(--text-copy-leading);
+
+  tr {
+    @include row;
+  }
+
+  th,
+  td {
+    padding: var(--row-padding) var(--gap) var(--row-padding) 0;
+    text-align: left;
+    vertical-align: top;
+
+    &:last-child {
+      padding-right: 0;
+    }
+  }
+
+  th {
+    color: var(--color-muted);
+    font-weight: inherit;
+  }
+
+  td:not(:first-child) {
+    color: var(--color-muted);
+  }
+
+  a {
+    @include text-link;
+  }
+}
+
+// Across the page: the number and the finding in the left half, the criterion, the severity and what the patch does in
+// the right one, on the same columns as the site's header.
+.case-table--wide {
+  display: block;
+
+  thead,
+  tbody {
+    display: block;
+  }
+
+  tr {
+    @include grid;
+  }
+
+  tr > :nth-child(n) {
+    padding: 0;
+  }
+
+  tr > :nth-child(2) {
+    grid-column: 2 / span 5;
+  }
+
+  tr > :nth-child(3) {
+    grid-column: 7 / span 3;
+  }
+
+  tr > :nth-child(4) {
+    grid-column: 10 / span 1;
+  }
+
+  tr > :nth-child(5) {
+    grid-column: 11 / span 2;
+    text-align: right;
+  }
+
+  td:nth-child(2) {
+    color: inherit;
+  }
+
+  // On a phone the number stands beside the finding, and the rest under it.
+  @include phone {
+    thead {
+      @include sr-only;
+    }
+
+    tr > :nth-child(3) {
+      grid-column: 2 / span 3;
+    }
+
+    tr > :nth-child(4) {
+      grid-column: 5 / span 2;
+      text-align: right;
+    }
+
+    tr > :nth-child(5) {
+      grid-column: 2 / span 5;
+      text-align: left;
+    }
+  }
+}

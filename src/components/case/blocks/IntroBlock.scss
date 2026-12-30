@@ -1,0 +1,38 @@
+@use 'media' as *;
+
+.case-intro {
+  @include grid;
+}
+
+.case-intro__text {
+  @include text(heading);
+
+  grid-column: 1 / -1;
+
+  @include desktop {
+    grid-column: 1 / span 11;
+  }
+
+  // One paragraph in two tones: what follows the first part is grey.
+  p {
+    display: inline;
+  }
+
+  p + p {
+    color: var(--color-muted);
+
+    &::before {
+      content: ' ';
+    }
+  }
+
+  a {
+    @include underline;
+
+    text-decoration-color: var(--color-accent);
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}

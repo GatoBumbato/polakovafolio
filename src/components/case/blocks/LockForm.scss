@@ -1,0 +1,57 @@
+@use 'media' as *;
+
+.lock-form {
+  max-width: 30rem;
+  margin-top: 1.6em;
+}
+
+// The label reads like the labels of a case's facts: the page's own type, in the quiet colour.
+.lock-form__label {
+  display: block;
+  margin-bottom: var(--space-2xs);
+  color: var(--color-muted);
+}
+
+.lock-form__row {
+  display: flex;
+  gap: var(--space);
+}
+
+// A line to write on; the one shape of the row is the button.
+.lock-form__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-bottom: var(--border) var(--color-edge);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+
+  &:focus-visible {
+    @include focus-ring;
+
+    border-color: var(--color-ink);
+  }
+}
+
+.lock-form__button {
+  @include pill-button;
+
+  &:focus-visible {
+    @include focus-ring(var(--color-ink), var(--focus-offset-wide));
+  }
+
+  &[disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.lock-form__message {
+  min-height: 1.5em;
+  margin-top: 0.7rem;
+  color: var(--color-muted);
+}

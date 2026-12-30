@@ -1,0 +1,12 @@
+.case-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--block);
+  padding-block: var(--block);
+}
+
+.case-body__end {
+  margin: 0;
+  border: 0;
+  border-top: var(--border) var(--color-line);
+}

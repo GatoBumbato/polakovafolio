@@ -1,0 +1,45 @@
+@use 'media' as *;
+
+.case-more__item {
+  border-top: var(--border) var(--color-line);
+
+  &:last-child {
+    border-bottom: var(--border) var(--color-line);
+  }
+}
+
+.case-more__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-target);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+// Folded, the arrow leads out; unfolded, it turns down to what has opened.
+.case-more__arrow {
+  flex: none;
+  transition: rotate var(--duration-move) var(--ease-out-expo);
+
+  .case-more__item[open] & {
+    rotate: 90deg;
+  }
+}
+
+.case-more__body {
+  padding-bottom: var(--space-md);
+
+  > * + * {
+    margin-top: var(--space-sm);
+  }
+}

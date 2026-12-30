@@ -1,0 +1,129 @@
+{
+  "what": "axe-core on the live ČT24 homepage, before and after patch.js was run in the browser. The counts are elements.",
+  "url": "https://ct24.ceskatelevize.cz/",
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "browser": "Chromium 156, optional cookies declined, the page scrolled to its end first",
+  "toolOptions": {
+    "runOnly": {
+      "type": "tag",
+      "values": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa"
+      ]
+    },
+    "rules": {
+      "target-size": {
+        "enabled": true
+      }
+    }
+  },
+  "before": [
+    {
+      "viewport": "1280 × 800",
+      "timestamp": "2026-12-25T14:53:43.615Z",
+      "errors": 26,
+      "violations": [
+        {
+          "rule": "button-name",
+          "impact": "critical",
+          "elements": 4
+        },
+        {
+          "rule": "color-contrast",
+          "impact": "serious",
+          "elements": 1
+        },
+        {
+          "rule": "label-content-name-mismatch",
+          "impact": "serious",
+          "elements": 1
+        },
+        {
+          "rule": "link-name",
+          "impact": "serious",
+          "elements": 1
+        },
+        {
+          "rule": "list",
+          "impact": "serious",
+          "elements": 19
+        }
+      ],
+      "needsReview": {
+        "color-contrast": 32
+      },
+      "passedRules": 32
+    },
+    {
+      "viewport": "390 × 844",
+      "timestamp": "2026-12-25T14:54:08.626Z",
+      "errors": 22,
+      "violations": [
+        {
+          "rule": "color-contrast",
+          "impact": "serious",
+          "elements": 1
+        },
+        {
+          "rule": "label-content-name-mismatch",
+          "impact": "serious",
+          "elements": 1
+        },
+        {
+          "rule": "link-name",
+          "impact": "serious",
+          "elements": 1
+        },
+        {
+          "rule": "list",
+          "impact": "serious",
+          "elements": 19
+        }
+      ],
+      "needsReview": {
+        "color-contrast": 27
+      },
+      "passedRules": 29
+    }
+  ],
+  "after": [
+    {
+      "viewport": "1280 × 800",
+      "timestamp": "2026-12-25T14:53:45.297Z",
+      "errors": 0,
+      "violations": [],
+      "needsReview": {
+        "color-contrast": 19
+      },
+      "passedRules": 35
+    },
+    {
+      "viewport": "390 × 844",
+      "timestamp": "2026-12-25T14:54:21.279Z",
+      "errors": 0,
+      "violations": [],
+      "needsReview": {
+        "color-contrast": 17
+      },
+      "passedRules": 32
+    }
+  ],
+  "keyboard": {
+    "viewport": "1280 × 800",
+    "pressesToTheFirstStory": {
+      "before": 17,
+      "after": 3
+    },
+    "after": [
+      "Tab: “Přeskočit na obsah”",
+      "Enter: main",
+      "Tab: the first story"
+    ]
+  }
+}

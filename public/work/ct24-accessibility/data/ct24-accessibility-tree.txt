@@ -1,0 +1,56 @@
+ČT24, accessibility tree excerpts
+Audited on 25 December 2026, Chromium in a cloud browser, optional cookies rejected.
+Format: role "accessible name". A role with no quoted text has no accessible name.
+
+A01  Live feed, "Most read"
+     heading "Nejčtenější" [level=2]
+     generic [cursor=pointer]: za 24 hodin        <- not a button, not a tab
+     generic [cursor=pointer]: za 7 dní
+     Same excerpt on the homepage and the video page.
+     Keyboard: Tab from the heading -> link "1 Rozlévání rybí polévky..."
+               Shift+Tab from that link -> carousel arrow above the block
+
+A02  Article, live feed, video page
+     button [disabled]: img                       <- previous arrow
+     button: img                                  <- next arrow
+     Article photo:  button: img
+     (On the live feed the photo buttons do have names.)
+
+A03  Live feed, Tab order from the top of the page
+     1 link "ČT24", 2 search field, 3 "Hledat", 4 product menu,
+     5-14 ten sections, 15 "Sport", 16 "Sledovat",
+     17 date from, 18 date to, 19 sort order, 20 first link in the feed
+
+A04  Live feed
+     textbox [readonly]: Od 4. prosince 2023
+     textbox [readonly]: Do 25. prosince 2026
+
+A06  Live feed, after choosing 24 December with Enter
+     The page root is the active element.
+
+A07  Homepage, video page
+     link "2 minuty Otevřená dílna nabízí radu..."
+       button "Přehrát"
+
+A08  Homepage
+     link: img   -> /textovy-prenos/prave-se-deje-380
+
+A09  Live feed
+     iframe "fb:post Facebook Social Plugin"      <- twice, for two different posts
+     iframe "X Post"
+     Corrected the same day: the first pass read these frames as having no name.
+
+A11  Homepage
+     No heading [level=1] in the tree. The first heading is level 3.
+     The code has <h1 class="d-none">Zpravodajský web ČT24</h1>: display: none hides it from the tree.
+
+A12  Live feed, after a date is chosen
+     button "Close": ×
+
+What works well, video page
+     region "Přehrávač ČT - Otevřená dílna..."
+       slider "Posuvník přehrávání", button "Pauza", button "Posun dozadu",
+       button "Posun dopředu", button "Zapnout zvuk", button "Titulky a zvuk",
+       button "Nastavení", button "Přepnout režim celé obrazovky"
+     dialog "Titulky a zvuk"
+       "Titulky, Skryté titulky", "Zvuková stopa, Pro nevidomé"

@@ -1,0 +1,122 @@
+{
+  "what": "What a reader that runs no scripts gets from four public ČT24 pages",
+  "method": "The HTML as the server sends it, without cookies and without running its scripts, read with the browser’s own parser",
+  "measuredAt": "2026-12-25T16:22:03Z",
+  "pages": [
+    {
+      "page": "Homepage",
+      "url": "https://ct24.ceskatelevize.cz/",
+      "htmlBytes": 647637,
+      "bytesOfPageDataRepeatedForTheScript": 314182,
+      "charactersOfTextInMain": 17166,
+      "mainHeading": "Zpravodajský web ČT24",
+      "canonical": true,
+      "images": 93,
+      "imagesWithoutAlt": 0,
+      "timeElementsWithDatetime": 0,
+      "buttons": 40,
+      "buttonsWithoutName": 4,
+      "structuredData": [],
+      "description": "Přečtěte si aktuální zpravodajství…"
+    },
+    {
+      "page": "Article",
+      "url": "https://ct24.ceskatelevize.cz/clanek/domaci/v-kurecich-prsnich-rizcich-z-penny-se-nasla-salmonela-380723",
+      "htmlBytes": 427666,
+      "bytesOfPageDataRepeatedForTheScript": 179127,
+      "charactersOfTextInMain": 10090,
+      "mainHeading": "V kuřecích prsních řízcích z Penny se našla salmonela",
+      "canonical": true,
+      "images": 54,
+      "imagesWithoutAlt": 0,
+      "timeElementsWithDatetime": 0,
+      "buttons": 11,
+      "buttonsWithoutName": 4,
+      "structuredData": [
+        {
+          "type": "Article",
+          "fields": [
+            "headline",
+            "description",
+            "datePublished",
+            "dateModified",
+            "author",
+            "publisher",
+            "image",
+            "mainEntityOfPage",
+            "keywords"
+          ],
+          "author": "Person: ČTK",
+          "publisher": "Organization"
+        }
+      ],
+      "description": "Kuřecí prsní řízky z&nbsp;Polska…",
+      "descriptionHasALiteralEntity": true
+    },
+    {
+      "page": "Live feed",
+      "url": "https://ct24.ceskatelevize.cz/textovy-prenos/prave-se-deje-380",
+      "htmlBytes": 421123,
+      "bytesOfPageDataRepeatedForTheScript": 174721,
+      "charactersOfTextInMain": 8100,
+      "mainHeading": "Právě se děje",
+      "canonical": true,
+      "images": 51,
+      "imagesWithoutAlt": 0,
+      "timeElementsWithDatetime": 0,
+      "buttons": 16,
+      "buttonsWithoutName": 4,
+      "structuredData": [],
+      "description": "Rychlé informace o aktuálním zpravodajství…"
+    },
+    {
+      "page": "Video page",
+      "url": "https://ct24.ceskatelevize.cz/video/otevrena-dilna-pomaha-zdarma-opravit-vyrazene-zbozi-263351",
+      "htmlBytes": 395653,
+      "bytesOfPageDataRepeatedForTheScript": 181595,
+      "charactersOfTextInMain": 2211,
+      "mainHeading": "Otevřená dílna nabízí radu i náčiní k opravě vysloužilého zboží",
+      "canonical": true,
+      "images": 77,
+      "imagesWithoutAlt": 0,
+      "timeElementsWithDatetime": 0,
+      "buttons": 42,
+      "buttonsWithoutName": 6,
+      "structuredData": [
+        {
+          "type": "VideoObject",
+          "fields": [
+            "name",
+            "thumbnailUrl",
+            "uploadDate",
+            "duration",
+            "contentUrl"
+          ]
+        }
+      ],
+      "description": ""
+    }
+  ],
+  "robotsTxt": {
+    "url": "https://ct24.ceskatelevize.cz/robots.txt",
+    "rulesThatBlockSomething": 0,
+    "sitemaps": 11
+  },
+  "rss": "https://ct24.ceskatelevize.cz/rss",
+  "llmsTxt": "404",
+  "homepageStructure": {
+    "measuredAt": "2026-12-25T16:28:28Z",
+    "source": "server HTML of the homepage",
+    "elements": 1727,
+    "div": 649,
+    "article": 0,
+    "section": 1,
+    "main": 1,
+    "nav": 1,
+    "h3": 79,
+    "h3InsideLink": 79,
+    "h3InsideListItem": 0,
+    "h3InsideArticle": 0,
+    "nextDataScript": true
+  }
+}

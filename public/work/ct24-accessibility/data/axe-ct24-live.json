@@ -1,0 +1,531 @@
+{
+ "what": "axe-core on four live ČT24 pages, a summary of each run. The counts are elements.",
+ "testEngine": {
+  "name": "axe-core",
+  "version": "4.14.1"
+ },
+ "browser": "Chromium 156, optional cookies declined, each page scrolled to its end first",
+ "toolOptions": {
+  "runOnly": {
+   "type": "tag",
+   "values": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+   ]
+  },
+  "rules": {
+   "target-size": {
+    "enabled": true
+   }
+  }
+ },
+ "runs": [
+  {
+   "page": "Homepage",
+   "url": "https://ct24.ceskatelevize.cz/",
+   "viewport": "1280 × 800",
+   "timestamp": "2026-12-25T13:10:23.444Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 1,
+     "elements": 4
+    },
+    "serious": {
+     "rules": 5,
+     "elements": 22
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "button-name",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Buttons must have discernible text",
+     "elements": 4
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 1
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    },
+    {
+     "rule": "link-in-text-block",
+     "impact": "serious",
+     "wcag": "1.4.1",
+     "help": "Links must be distinguishable without relying on color",
+     "elements": 1
+    },
+    {
+     "rule": "link-name",
+     "impact": "serious",
+     "wcag": "2.4.4, 4.1.2",
+     "help": "Links must have discernible text",
+     "elements": 1
+    },
+    {
+     "rule": "list",
+     "impact": "serious",
+     "wcag": "1.3.1",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "elements": 18
+    }
+   ],
+   "needsReview": {
+    "color-contrast": 29
+   },
+   "passedRules": 30
+  },
+  {
+   "page": "Article",
+   "url": "https://ct24.ceskatelevize.cz/clanek/domaci/v-kurecich-prsnich-rizcich-z-penny-se-nasla-salmonela-380723",
+   "viewport": "1280 × 800",
+   "timestamp": "2026-12-25T13:10:47.495Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 1,
+     "elements": 4
+    },
+    "serious": {
+     "rules": 4,
+     "elements": 4
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "button-name",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Buttons must have discernible text",
+     "elements": 4
+    },
+    {
+     "rule": "aria-hidden-focus",
+     "impact": "serious",
+     "wcag": "4.1.2",
+     "help": "ARIA hidden element must not be focusable or contain focusable elements",
+     "elements": 1
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 1
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    },
+    {
+     "rule": "list",
+     "impact": "serious",
+     "wcag": "1.3.1",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "elements": 1
+    }
+   ],
+   "needsReview": {
+    "color-contrast": 15
+   },
+   "passedRules": 29
+  },
+  {
+   "page": "Live feed",
+   "url": "https://ct24.ceskatelevize.cz/textovy-prenos/prave-se-deje-380",
+   "viewport": "1280 × 800",
+   "timestamp": "2026-12-25T13:11:10.590Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 2,
+     "elements": 6
+    },
+    "serious": {
+     "rules": 3,
+     "elements": 4
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "button-name",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Buttons must have discernible text",
+     "elements": 4
+    },
+    {
+     "rule": "label",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Form elements must have labels",
+     "elements": 2
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 1
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    },
+    {
+     "rule": "link-in-text-block",
+     "impact": "serious",
+     "wcag": "1.4.1",
+     "help": "Links must be distinguishable without relying on color",
+     "elements": 2
+    }
+   ],
+   "needsReview": {
+    "color-contrast": 16,
+    "frame-title-unique": 2,
+    "link-in-text-block": 1
+   },
+   "passedRules": 31
+  },
+  {
+   "page": "Video page",
+   "url": "https://ct24.ceskatelevize.cz/video/otevrena-dilna-pomaha-zdarma-opravit-vyrazene-zbozi-263351",
+   "viewport": "1280 × 800",
+   "timestamp": "2026-12-25T13:11:53.837Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 1,
+     "elements": 5
+    },
+    "serious": {
+     "rules": 2,
+     "elements": 3
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "button-name",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Buttons must have discernible text",
+     "elements": 5
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 2
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    }
+   ],
+   "needsReview": {
+    "aria-valid-attr-value": 3,
+    "color-contrast": 31,
+    "video-caption": 1
+   },
+   "passedRules": 30
+  },
+  {
+   "page": "Homepage",
+   "url": "https://ct24.ceskatelevize.cz/",
+   "viewport": "390 × 844",
+   "timestamp": "2026-12-25T13:12:02.202Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 0,
+     "elements": 0
+    },
+    "serious": {
+     "rules": 4,
+     "elements": 21
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 1
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    },
+    {
+     "rule": "link-name",
+     "impact": "serious",
+     "wcag": "2.4.4, 4.1.2",
+     "help": "Links must have discernible text",
+     "elements": 1
+    },
+    {
+     "rule": "list",
+     "impact": "serious",
+     "wcag": "1.3.1",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "elements": 18
+    }
+   ],
+   "needsReview": {
+    "color-contrast": 24
+   },
+   "passedRules": 27
+  },
+  {
+   "page": "Article",
+   "url": "https://ct24.ceskatelevize.cz/clanek/domaci/v-kurecich-prsnich-rizcich-z-penny-se-nasla-salmonela-380723",
+   "viewport": "390 × 844",
+   "timestamp": "2026-12-25T13:12:29.260Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 0,
+     "elements": 0
+    },
+    "serious": {
+     "rules": 4,
+     "elements": 4
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "aria-hidden-focus",
+     "impact": "serious",
+     "wcag": "4.1.2",
+     "help": "ARIA hidden element must not be focusable or contain focusable elements",
+     "elements": 1
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 1
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    },
+    {
+     "rule": "list",
+     "impact": "serious",
+     "wcag": "1.3.1",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "elements": 1
+    }
+   ],
+   "needsReview": {
+    "color-contrast": 13
+   },
+   "passedRules": 27
+  },
+  {
+   "page": "Live feed",
+   "url": "https://ct24.ceskatelevize.cz/textovy-prenos/prave-se-deje-380",
+   "viewport": "390 × 844",
+   "timestamp": "2026-12-25T13:12:39.508Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 1,
+     "elements": 2
+    },
+    "serious": {
+     "rules": 3,
+     "elements": 4
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "label",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Form elements must have labels",
+     "elements": 2
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 1
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    },
+    {
+     "rule": "link-in-text-block",
+     "impact": "serious",
+     "wcag": "1.4.1",
+     "help": "Links must be distinguishable without relying on color",
+     "elements": 2
+    }
+   ],
+   "needsReview": {
+    "color-contrast": 14,
+    "frame-title-unique": 2,
+    "link-in-text-block": 1
+   },
+   "passedRules": 30
+  },
+  {
+   "page": "Video page",
+   "url": "https://ct24.ceskatelevize.cz/video/otevrena-dilna-pomaha-zdarma-opravit-vyrazene-zbozi-263351",
+   "viewport": "390 × 844",
+   "timestamp": "2026-12-25T13:12:46.906Z",
+   "violationsByImpact": {
+    "critical": {
+     "rules": 1,
+     "elements": 1
+    },
+    "serious": {
+     "rules": 2,
+     "elements": 3
+    },
+    "moderate": {
+     "rules": 0,
+     "elements": 0
+    },
+    "minor": {
+     "rules": 0,
+     "elements": 0
+    }
+   },
+   "violations": [
+    {
+     "rule": "button-name",
+     "impact": "critical",
+     "wcag": "4.1.2",
+     "help": "Buttons must have discernible text",
+     "elements": 1
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "wcag": "1.4.3",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "elements": 2
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "wcag": "2.5.3",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "elements": 1
+    }
+   ],
+   "needsReview": {
+    "aria-valid-attr-value": 3,
+    "color-contrast": 26,
+    "video-caption": 1
+   },
+   "passedRules": 28
+  }
+ ],
+ "measuredContrast": [
+  {
+   "finding": "A05",
+   "what": "Focused day in the calendar of the live feed",
+   "foreground": "#ffffff",
+   "background": "#c5cced",
+   "ratio": 1.59,
+   "needed": 4.5
+  },
+  {
+   "finding": "A10",
+   "what": "Numerals of the “Nejčtenější” list",
+   "foreground": "#bec7d6",
+   "background": "#fbfbfd",
+   "ratio": 1.65,
+   "needed": 3
+  }
+ ]
+}

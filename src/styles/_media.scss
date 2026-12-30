@@ -1,0 +1,155 @@
+// Breakpoints are Sass variables: CSS custom properties cannot be used in media queries.
+$desktop: 768px;
+
+@mixin phone {
+  @media (max-width: ($desktop - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// A grid item that takes the whole row on a phone.
+@mixin full-width-on-phone {
+  @include phone {
+    grid-column: 1 / -1;
+  }
+}
+
+/// The page grid: 12 columns (6 on a phone) with the standard gap.
+@mixin grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+/// The six columns of the page's right half, for what stands in it.
+@mixin right-half {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+/// A row of a list or a table: thin rules part the rows and close them off.
+@mixin row {
+  padding-block: var(--row-padding);
+  border-bottom: var(--border) var(--color-line);
+
+  &:first-child {
+    border-top: var(--border) var(--color-line);
+  }
+}
+
+/// A note in the monospace, as beside code.
+@mixin code-note {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code-leading);
+}
+
+/// There for assistive technology, out of sight.
+@mixin sr-only {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  margin: calc(var(--hairline) * -1);
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Text in one of the type styles of tokens.scss: display, heading or body.
+@mixin text($style) {
+  margin: 0;
+  font-size: var(--text-#{$style});
+  line-height: var(--text-#{$style}-leading);
+  letter-spacing: var(--text-#{$style}-tracking);
+}
+
+/// The width of `$n` of the twelve page columns, with the gaps between them.
+@function columns($n) {
+  @return calc(#{$n} * (100% - 11 * var(--gap)) / 12 + #{$n - 1} * var(--gap));
+}
+
+/// A list on one line, its items parted by dots.
+@mixin dotted-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35em;
+
+  li:not(:last-child)::after {
+    content: ' ·';
+  }
+}
+
+/// The site's one button shape: round-ended and filled with the accent. Everything else that can be pressed is a word.
+@mixin pill {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: var(--pill-gap);
+  min-height: var(--tap-target);
+  padding: var(--pill-padding);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+  transition: transform var(--duration-move) var(--ease-out-expo);
+}
+
+@mixin pill-button {
+  @include pill;
+
+  &:hover {
+    transform: scale(var(--scale-grow));
+  }
+}
+
+/// A text link underlined in a thin rule.
+@mixin underline($offset: var(--underline-offset)) {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: $offset;
+}
+
+/// A link inside a paragraph of body text.
+@mixin text-link {
+  @include underline(var(--underline-offset-loose));
+
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin focus-ring($colour: var(--color-accent), $offset: var(--focus-offset)) {
+  outline: var(--focus-ring) $colour;
+  outline-offset: $offset;
+}
+
+/// Fills the nearest positioned ancestor.
+@mixin cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
